@@ -11,7 +11,7 @@ Open-source Chromium extension (Chrome, Brave, Edge) that saves images, videos, 
 
 ## Walkthrough
 
-[![How to Save Web Assets to Dropbox](https://cdn.loom.com/sessions/thumbnails/c74743c06c9241ceb1d7588408c8e656-ef66f4a14827963e.gif)](https://www.loom.com/share/c74743c06c9241ceb1d7588408c8e656)
+[![Web Files to Cloud: Upload Design Assets Directly to Cloud](https://cdn.loom.com/sessions/thumbnails/6b657a5a93bc4169b24ab6892ed2fe81-d73e515c17776036.gif)](https://www.loom.com/share/6b657a5a93bc4169b24ab6892ed2fe81)
 
 ## Features
 
