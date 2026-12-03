@@ -136,9 +136,4 @@ export function buildFeedbackEmail(input: FeedbackInput) {
   return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
 }
 
-export const UNINSTALL_FEEDBACK_URL = (() => {
-  const url = new URL(`${ISSUES_URL}/new`);
-  url.searchParams.set("template", FEEDBACK_KINDS.feedback.template);
-  url.searchParams.set("title", `${FEEDBACK_KINDS.feedback.titlePrefix}Uninstall feedback`);
-  return url.toString();
-})();
+export const UNINSTALL_FEEDBACK_URL = "https://oyerohabib.com/web-files-to-cloud/uninstall/";

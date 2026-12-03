@@ -128,10 +128,9 @@ describe("isFeedbackKind", () => {
 });
 
 describe("UNINSTALL_FEEDBACK_URL", () => {
-  it("opens the feedback form with an uninstall title", () => {
-    const search = params(UNINSTALL_FEEDBACK_URL);
-    expect(search.get("template")).toBe("feedback.yml");
-    expect(search.get("title")).toBe("[Feedback]: Uninstall feedback");
+  it("opens the website uninstall page", () => {
+    expect(UNINSTALL_FEEDBACK_URL).toBe("https://oyerohabib.com/web-files-to-cloud/uninstall/");
+    expect(UNINSTALL_FEEDBACK_URL.length).toBeLessThanOrEqual(255);
   });
 });
 
