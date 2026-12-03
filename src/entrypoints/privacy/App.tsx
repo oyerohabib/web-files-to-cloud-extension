@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import { CONTACT_EMAIL, ISSUES_URL, PRODUCT_NAME } from "../../lib/project";
+import { CONTACT_EMAIL, ISSUES_URL, PRODUCT_NAME, UNINSTALL_FEEDBACK_URL } from "../../lib/project";
 
-const LAST_UPDATED = "November 26, 2026";
+const LAST_UPDATED = "December 2, 2026";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -148,8 +148,13 @@ export function PrivacyApp() {
             submitting.
           </li>
           <li>
-            When you uninstall the extension, your browser opens the GitHub feedback form so you can say why. Nothing
-            is sent unless you submit it, and you can simply close the tab.
+            When you uninstall the extension, your browser opens a{" "}
+            <a href={UNINSTALL_FEEDBACK_URL} rel="noopener noreferrer" target="_blank">
+              short feedback page
+            </a>
+            {". "}
+            <strong>Send feedback</strong> on that page delivers the reasons you select and an
+            optional note to the developer.
           </li>
         </ul>
       </Section>

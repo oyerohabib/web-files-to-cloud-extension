@@ -67,7 +67,7 @@ All feedback becomes a [GitHub issue](https://github.com/oyerohabib/dropbox-web-
 
 - **In the extension:** **Send feedback** or **Report a bug** in the popup or settings, or **Report this problem** next to a review-window error. Pick bug, feature idea, or other feedback, then **Continue on GitHub** (prefilled issue; needs a GitHub account) or **Email instead**. An optional toggle adds version, browser, and whether Dropbox is connected; it never includes keys, tokens, pages, or files.
 - **On GitHub:** [open an issue](https://github.com/oyerohabib/dropbox-web-saver/issues/new/choose) and choose **Bug report**, **Feature idea**, or **General feedback**.
-- **On uninstall:** the browser opens the feedback form.
+- **On uninstall:** the browser opens a [short feedback page](https://oyerohabib.com/web-files-to-cloud/uninstall/). Send feedback on that page delivers the selected reasons and an optional note.
 
 Issue form field ids in `.github/ISSUE_TEMPLATE/` must match the parameters built in `src/lib/project.ts` (covered by tests).
 

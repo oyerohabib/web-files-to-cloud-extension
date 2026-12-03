@@ -1,6 +1,6 @@
 # Privacy Policy – Web Files to Cloud
 
-Last updated November 26, 2026
+Last updated December 2, 2026
 
 ## The short version
 
@@ -42,7 +42,7 @@ Sending feedback is always your choice, and you always send it yourself:
 - GitHub issues are public and are handled under the [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). Emails go privately to the developer, who may copy the feedback into a GitHub issue without your name or email address.
 - If **Include version and browser info** is on, the message includes the extension version, your browser and operating system (for example "Chrome 141 on macOS"), and whether Dropbox is connected. It never includes a personal app key, tokens, browsing history, or saved files.
 - **Report this problem** in the review window copies the error message into the form. Error messages can mention a file's web address, so remove anything you don't want to share before submitting.
-- When you uninstall the extension, your browser opens the GitHub feedback form so you can say why. Nothing is sent unless you submit it, and you can simply close the tab.
+- When you uninstall the extension, your browser opens a [short feedback page](https://oyerohabib.com/web-files-to-cloud/uninstall/). **Send feedback** on that page delivers the reasons you select and an optional note to the developer.
 
 ## Why the extension needs each permission
 
