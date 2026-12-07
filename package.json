@@ -1,6 +1,6 @@
 {
   "name": "dropbox-web-saver-extension",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "Chrome extension to save images, videos, audio and files from any web page to Google Drive or Dropbox.",
   "license": "MIT",
   "author": "oyerohabib <oyerohabib@yahoo.com>",
