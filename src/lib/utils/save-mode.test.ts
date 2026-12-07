@@ -11,6 +11,7 @@ const firstTimeSettings: ExtensionSettings = {
   savePreferences: { saveMode: "reviewed", promptForRename: false, folderBehavior: "remember_last" },
   saveModeSetByUser: false,
   walkthroughHidden: false,
+  shareAnonymousUsage: false,
 };
 
 const success: SaveResult = { ok: true, status: "success", message: "Saved" };

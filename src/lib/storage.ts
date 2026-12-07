@@ -48,6 +48,7 @@ const defaultSettings: ExtensionSettings = {
   },
   saveModeSetByUser: false,
   walkthroughHidden: false,
+  shareAnonymousUsage: false,
 };
 
 function normalizeLastUsedFolders(
@@ -88,6 +89,7 @@ export function migrateSettings(stored: Partial<ExtensionSettings> = {}): Extens
       ...defaultSettings.savePreferences,
       ...(stored.savePreferences ?? {}),
     },
+    shareAnonymousUsage: stored.shareAnonymousUsage === true,
   };
 }
 

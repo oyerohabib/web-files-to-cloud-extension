@@ -16,7 +16,7 @@ import {
   disconnectGoogleDrive,
   getGoogleDriveAuthState,
 } from "../lib/google-drive-auth";
-import { UNINSTALL_FEEDBACK_URL } from "../lib/project";
+import { capture, syncUninstallUrl } from "../lib/telemetry";
 import { getCurrentAccount } from "../lib/dropbox-api";
 import { getStorageProvider, listStorageProviders } from "../lib/providers";
 import {
@@ -521,11 +521,21 @@ export default defineBackground(() => {
   void initializeContextMenus();
 
   chrome.runtime.onInstalled.addListener((details) => {
-    void initializeContextMenus();
-    void chrome.runtime.setUninstallURL(UNINSTALL_FEEDBACK_URL);
-    if (details.reason === chrome.runtime.OnInstalledReason.INSTALL) {
-      void chrome.runtime.openOptionsPage();
-    }
+    void (async () => {
+      void initializeContextMenus();
+      if (details.reason === chrome.runtime.OnInstalledReason.INSTALL) {
+        await updateSettings({ shareAnonymousUsage: true });
+      }
+      await syncUninstallUrl();
+      if (details.reason === chrome.runtime.OnInstalledReason.INSTALL) {
+        void capture("extension_installed", {});
+        void chrome.runtime.openOptionsPage();
+      } else if (details.reason === chrome.runtime.OnInstalledReason.UPDATE) {
+        void capture("extension_updated", {
+          previous_version: details.previousVersion ?? "unknown",
+        });
+      }
+    })();
   });
 
   chrome.windows.onRemoved.addListener((windowId) => {
@@ -606,18 +616,22 @@ export default defineBackground(() => {
         case "CONNECT_DROPBOX":
           await connectDropbox();
           await getCurrentAccount().catch(() => undefined);
+          void capture("provider_connected", { provider: "dropbox" });
           sendResponse(await getAuthState());
           return;
         case "DISCONNECT_DROPBOX":
           await disconnectDropbox();
+          void capture("provider_disconnected", { provider: "dropbox" });
           sendResponse({ ok: true });
           return;
         case "CONNECT_GOOGLE_DRIVE":
           await connectGoogleDrive();
+          void capture("provider_connected", { provider: "google_drive" });
           sendResponse(await getGoogleDriveAuthState());
           return;
         case "DISCONNECT_GOOGLE_DRIVE":
           await disconnectGoogleDrive();
+          void capture("provider_disconnected", { provider: "google_drive" });
           sendResponse({ ok: true });
           return;
         case "GET_SETTINGS":
@@ -631,7 +645,18 @@ export default defineBackground(() => {
           ) {
             await setTokens(null);
           }
-          sendResponse(await updateSettings(markUserSaveModeChoice(message.settings)));
+          const nextSettings = await updateSettings(markUserSaveModeChoice(message.settings));
+          if (Object.prototype.hasOwnProperty.call(message.settings, "shareAnonymousUsage")) {
+            const sharing = message.settings.shareAnonymousUsage === true;
+            if (!sharing && currentSettings.shareAnonymousUsage) {
+              await capture("usage_sharing_disabled", {}, { force: true });
+            }
+            await syncUninstallUrl();
+            if (sharing && !currentSettings.shareAnonymousUsage) {
+              void capture("usage_sharing_enabled", {});
+            }
+          }
+          sendResponse(nextSettings);
           return;
         }
         case "LIST_FOLDERS": {

@@ -1,4 +1,5 @@
 import { appendRecentSave, setLastResult, setLastUsedFolder, setPendingSave } from "./storage";
+import { captureSaveOutcome } from "./telemetry";
 import { getStorageProvider, providerDisplayName } from "./providers";
 import type {
   AssetCandidate,
@@ -86,6 +87,18 @@ export function createPendingScanState(
   };
 }
 
+function reportSave(request: SaveRequest, result: SaveResult): SaveResult {
+  captureSaveOutcome({
+    status: result.status,
+    provider: result.provider ?? resolveProviderId(request),
+    fileKind: request.candidate.detectedType,
+    fromScan: request.candidate.triggerKind === "scan",
+    errorCode: result.errorCode ?? null,
+    method: result.method ?? null,
+  });
+  return result;
+}
+
 export async function saveAsset(
   request: SaveRequest,
   dependencies: SaveDependencies,
@@ -119,7 +132,7 @@ export async function saveAsset(
               : `Connect ${providerName} to continue.`,
       };
       await setLastResult(result);
-      return result;
+      return reportSave(request, result);
     }
 
     const destinationPath = request.destinationPath;
@@ -132,7 +145,7 @@ export async function saveAsset(
         message: `Choose a ${providerName} folder before saving.`,
       };
       await setLastResult(result);
-      return result;
+      return reportSave(request, result);
     }
 
     const detectedType =
@@ -148,7 +161,7 @@ export async function saveAsset(
         message: "This target does not look like a downloadable file or media asset.",
       };
       await setLastResult(result);
-      return result;
+      return reportSave(request, result);
     }
 
     let candidate = request.candidate;
@@ -198,7 +211,7 @@ export async function saveAsset(
             message: `Allow Web Saver to download files from ${getPatternHost(missingPermission)} to save this file.`,
           };
           await setLastResult(result);
-          return result;
+          return reportSave(request, result);
         }
         throw new SavePipelineError(
           assetPayload.error || "Could not fetch the source asset from the page.",
@@ -250,7 +263,7 @@ export async function saveAsset(
     });
     await setLastResult(result);
     await setPendingSave(null);
-    return result;
+    return reportSave(request, result);
   } catch (error) {
     if (isAuthError(error)) {
       const result: SaveResult = {
@@ -261,7 +274,7 @@ export async function saveAsset(
         message: error.message,
       };
       await setLastResult(result);
-      return result;
+      return reportSave(request, result);
     }
 
     const typedError =
@@ -294,7 +307,7 @@ export async function saveAsset(
       message: typedError.message,
     });
     await setLastResult(result);
-    return result;
+    return reportSave(request, result);
   }
 }
 

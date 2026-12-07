@@ -5,7 +5,7 @@ import { PreferencesForm } from "../../components/PreferencesForm";
 import { RecentSaves } from "../../components/RecentSaves";
 import { SetupWizard } from "../../components/SetupWizard";
 import { WalkthroughCard } from "../../components/WalkthroughCard";
-import { Button, Skeleton, StatusMessage, type StatusTone } from "../../components/ui";
+import { Button, Skeleton, StatusMessage, Toggle, type StatusTone } from "../../components/ui";
 import { sendBackgroundMessage } from "../../lib/browser";
 import { PRODUCT_NAME, REPO_URL } from "../../lib/project";
 import { SUPPORTED_FILE_TYPES } from "../../lib/utils/file-types";
@@ -123,6 +123,21 @@ export function OptionsApp() {
       "Google Drive connected.",
       "Could not connect Google Drive.",
     );
+  }
+
+  async function setShareAnonymousUsage(shareAnonymousUsage: boolean) {
+    try {
+      const nextSettings = await sendBackgroundMessage<ExtensionSettings>({
+        type: "SAVE_SETTINGS",
+        settings: { shareAnonymousUsage },
+      });
+      setSettings(nextSettings);
+    } catch (error) {
+      setMessage({
+        tone: "error",
+        text: error instanceof Error ? error.message : "Could not update anonymous usage.",
+      });
+    }
   }
 
   async function setWalkthroughHidden(hidden: boolean) {
@@ -246,6 +261,7 @@ export function OptionsApp() {
       <nav aria-label="Settings sections" className="page-nav" ref={navRef}>
         {authState ? <a href="#connection">Connections</a> : null}
         <a href="#preferences">Save preferences</a>
+        <a href="#usage">Anonymous usage</a>
         <a href="#supported-files">Supported files</a>
         <a href="#recent-saves">Recent saves</a>
       </nav>
@@ -271,6 +287,23 @@ export function OptionsApp() {
       </section>
 
       {anySignedIn ? dropboxSections : null}
+
+      {settings ? (
+        <section className="panel" id="usage">
+          <div className="panel-header">
+            <div>
+              <div className="section-title">Anonymous usage</div>
+              <div className="muted">Helps show whether saving works, and how many files are saved.</div>
+            </div>
+          </div>
+          <Toggle
+            checked={settings.shareAnonymousUsage}
+            description="Sends save counts, file types, and error codes. Never file names, page addresses, folders, or account details."
+            label="Share anonymous usage"
+            onChange={(checked) => void setShareAnonymousUsage(checked)}
+          />
+        </section>
+      ) : null}
 
       <section className="panel stack" id="supported-files">
         <div>

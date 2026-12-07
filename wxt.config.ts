@@ -18,6 +18,7 @@ export default defineConfig({
       "https://www.googleapis.com/*",
       "https://oauth2.googleapis.com/*",
       "https://accounts.google.com/*",
+      "https://eu.i.posthog.com/*",
     ],
     optional_host_permissions: ["http://*/*", "https://*/*"],
     action: {
