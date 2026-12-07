@@ -68,6 +68,7 @@ describe("storage settings", () => {
     const settings = await getSettings();
     expect(settings.saveModeSetByUser).toBe(false);
     expect(settings.walkthroughHidden).toBe(false);
+    expect(settings.shareAnonymousUsage).toBe(false);
   });
 
   it("migrates lastUsedFolderPath into lastUsedFolders.dropbox", async () => {

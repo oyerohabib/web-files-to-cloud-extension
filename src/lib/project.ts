@@ -137,3 +137,15 @@ export function buildFeedbackEmail(input: FeedbackInput) {
 }
 
 export const UNINSTALL_FEEDBACK_URL = "https://oyerohabib.com/web-files-to-cloud/uninstall/";
+
+const ANONYMOUS_ID =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Chrome rejects uninstall URLs longer than 255 characters. */
+export function buildUninstallFeedbackUrl(anonymousId?: string | null): string {
+  if (!anonymousId || !ANONYMOUS_ID.test(anonymousId)) return UNINSTALL_FEEDBACK_URL;
+  const url = new URL(UNINSTALL_FEEDBACK_URL);
+  url.searchParams.set("i", anonymousId);
+  const built = url.toString();
+  return built.length <= 255 ? built : UNINSTALL_FEEDBACK_URL;
+}

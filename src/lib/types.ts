@@ -158,6 +158,8 @@ export interface ExtensionSettings {
   savePreferences: SavePreferences;
   saveModeSetByUser: boolean;
   walkthroughHidden: boolean;
+  /** Anonymous product events. Missing on older installs, which stay opted out. */
+  shareAnonymousUsage: boolean;
 }
 
 export interface SetupProgress {
@@ -175,6 +177,7 @@ export interface ExtensionSettingsPatch {
   savePreferences?: Partial<SavePreferences>;
   saveModeSetByUser?: boolean;
   walkthroughHidden?: boolean;
+  shareAnonymousUsage?: boolean;
 }
 
 export interface PendingSingleSaveState {

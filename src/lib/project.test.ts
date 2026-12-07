@@ -11,6 +11,7 @@ import {
   PRODUCT_STORE_NAME,
   PRODUCT_SUMMARY,
   truncateDescription,
+  buildUninstallFeedbackUrl,
   UNINSTALL_FEEDBACK_URL,
 } from "./project";
 
@@ -131,6 +132,16 @@ describe("UNINSTALL_FEEDBACK_URL", () => {
   it("opens the website uninstall page", () => {
     expect(UNINSTALL_FEEDBACK_URL).toBe("https://oyerohabib.com/web-files-to-cloud/uninstall/");
     expect(UNINSTALL_FEEDBACK_URL.length).toBeLessThanOrEqual(255);
+  });
+
+  it("adds the anonymous id only when it is a uuid, and stays within Chrome's limit", () => {
+    const id = "11111111-2222-4333-8444-555555555555";
+    const withId = buildUninstallFeedbackUrl(id);
+    expect(withId).toBe(`${UNINSTALL_FEEDBACK_URL}?i=${id}`);
+    expect(withId.length).toBeLessThanOrEqual(255);
+    expect(buildUninstallFeedbackUrl(null)).toBe(UNINSTALL_FEEDBACK_URL);
+    expect(buildUninstallFeedbackUrl("not-an-id")).toBe(UNINSTALL_FEEDBACK_URL);
+    expect(buildUninstallFeedbackUrl("https://example.com/secret.png")).toBe(UNINSTALL_FEEDBACK_URL);
   });
 });
 

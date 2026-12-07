@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { CONTACT_EMAIL, ISSUES_URL, PRODUCT_NAME, UNINSTALL_FEEDBACK_URL } from "../../lib/project";
 
-const LAST_UPDATED = "December 2, 2026";
+const LAST_UPDATED = "December 7, 2026";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -36,10 +36,14 @@ export function PrivacyApp() {
             uses a Google OAuth client id baked into the extension build.
           </li>
           <li>
-            The developer never receives your tokens, files, or browsing activity. The only thing the developer ever
-            gets is feedback you choose to send yourself.
+            The developer never receives your tokens, files, file names, page addresses, or account email. Feedback is
+            sent only when you choose to send it.
           </li>
-          <li>No analytics, no tracking, no ads, and nothing is sold or shared.</li>
+          <li>
+            If Share anonymous usage is on, the extension sends anonymous save counts, file types, and error codes to
+            PostHog, described below. New installs have this on. Earlier installs stay off until you turn it on in
+            settings. Nothing is sold, and there are no ads.
+          </li>
           <li>
             The settings walkthrough loads from Loom while it is showing. Hiding it stops that. Loom does not receive
             your tokens or files.
@@ -67,7 +71,11 @@ export function PrivacyApp() {
           </li>
           <li>
             <strong>Your preferences</strong>: save mode, folder behaviour, rename prompt, the last Dropbox and Google
-            Drive folders you used, and whether you hid the settings walkthrough.
+            Drive folders you used, whether you hid the settings walkthrough, and whether Share anonymous usage is on.
+          </li>
+          <li>
+            <strong>A random id</strong> for anonymous usage events, created only if that setting is on. It is not your
+            name or email. It stays in this browser, and it is deleted when you remove the extension.
           </li>
           <li>
             <strong>Recent saves</strong>: up to the last 20 saves, with file name, the website&apos;s domain, the
@@ -115,7 +123,10 @@ export function PrivacyApp() {
           . Hiding the walkthrough stops the player from loading. Web Saver does not send your Dropbox account, tokens,
           or files to Loom.
         </p>
-        <p>Nothing is sent to the developer or to any other service, unless you choose to send feedback as described below.</p>
+        <p>
+          File names, page addresses, tokens, and account details are never sent. If Share anonymous usage is on,
+          anonymous product events go to PostHog, as described below. Feedback is sent only when you choose to send it.
+        </p>
       </Section>
 
       <Section title="Feedback">
@@ -153,10 +164,56 @@ export function PrivacyApp() {
               short feedback page
             </a>
             {". "}
-            <strong>Send feedback</strong> on that page delivers the reasons you select and an
-            optional note to the developer.
+            <strong>Send feedback</strong> on that page delivers the reasons you select and an optional note to the
+            developer. You can also add a name and email if you want a reply. Those are optional, and they are not your
+            Dropbox or Google account. If Share anonymous usage is on, that page address also includes the random id
+            described below, so the uninstall can be counted. The reasons, note, and any name or email you add are sent
+            only if you press <strong>Send feedback</strong>. The name and email are not included in anonymous usage
+            events.
           </li>
         </ul>
+      </Section>
+
+      <Section title="Anonymous usage">
+        <p>
+          Share anonymous usage is a setting. It is on for a fresh install, and off for anyone who installed before
+          this change until they turn it on.
+        </p>
+        <p>
+          When it is on, the extension sends events to{" "}
+          <a href="https://posthog.com/privacy" rel="noopener noreferrer" target="_blank">
+            PostHog
+          </a>{" "}
+          (hosted in the EU). Each event includes a random id stored only in this browser, the extension version, and
+          the event itself:
+        </p>
+        <ul>
+          <li>the extension was installed or updated</li>
+          <li>Dropbox or Google Drive was connected or disconnected</li>
+          <li>
+            a save finished, with the cloud (Dropbox or Google Drive), the kind of file (image, video, audio, file, or
+            other), whether it came from a page scan, how it was uploaded, and an error code if it failed
+          </li>
+          <li>the setting was turned on or off</li>
+        </ul>
+        <p>
+          A save event does not include the file name, the page address, the folder, the file itself, tokens, or the
+          connected account email. Google account data and Drive file contents are not included. The recent saves list
+          on your computer still shows names and sites, and that list is not sent.
+        </p>
+        <p>
+          If the setting is on when you uninstall, the uninstall page address includes that same random id, so an
+          uninstall can be counted. The reasons, note, and any name or email you add on that page are sent only if you
+          press <strong>Send feedback</strong>. The name and email are not included in these anonymous events.
+        </p>
+        <p>
+          PostHog&apos;s IP anonymization is on for this project. Events are used to see whether saving works and how
+          the extension is used. They are not sold, and they are not used for ads.
+        </p>
+        <p>
+          Turning the setting off stops further events. Removing the extension deletes the random id with everything
+          else stored in the browser.
+        </p>
       </Section>
 
       <Section title="Why the extension needs each permission">
@@ -167,6 +224,10 @@ export function PrivacyApp() {
           <li>
             <strong>Host access to Google APIs</strong>: talk to Google for Drive sign-in, folder browsing, and uploads
             when you choose Google Drive.
+          </li>
+          <li>
+            <strong>Host access to PostHog</strong>: when Share anonymous usage is on, send the anonymous events
+            described above. This is not used for files or sign-in.
           </li>
           <li>
             <strong>scripting</strong> and <strong>activeTab</strong>: only after you right-click a save action or
