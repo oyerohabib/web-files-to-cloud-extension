@@ -53,7 +53,7 @@ If Dropbox is already connected through an app you created, you stay signed in; 
 
 ## Privacy
 
-Sign-in tokens, preferences, and recent saves live only in this browser's extension storage. A personal Dropbox app key, if you add one, stays there too. There is no extra server and no analytics. Saving talks to Dropbox or Google and to the site hosting the file. The settings walkthrough loads from Loom while it is visible; hiding it stops that. The shared Dropbox app key only identifies the extension to Dropbox.
+Sign-in tokens, preferences, and recent saves live only in this browser's extension storage. A personal Dropbox app key, if you add one, stays there too. There is no extra server. Saving talks to Dropbox or Google and to the site hosting the file. If Share anonymous usage is on, anonymous save counts, file types, and error codes go to PostHog. File names, page addresses, folders, and account details do not. The settings walkthrough loads from Loom while it is visible; hiding it stops that. The shared Dropbox app key only identifies the extension to Dropbox.
 
 The full policy is `privacy.html` in the extension and [PRIVACY.md](PRIVACY.md) for the Chrome Web Store. Keep `PRIVACY.md` and `src/entrypoints/privacy/App.tsx` in sync.
 
@@ -67,7 +67,7 @@ All feedback becomes a [GitHub issue](https://github.com/oyerohabib/dropbox-web-
 
 - **In the extension:** **Send feedback** or **Report a bug** in the popup or settings, or **Report this problem** next to a review-window error. Pick bug, feature idea, or other feedback, then **Continue on GitHub** (prefilled issue; needs a GitHub account) or **Email instead**. An optional toggle adds version, browser, and whether Dropbox is connected; it never includes keys, tokens, pages, or files.
 - **On GitHub:** [open an issue](https://github.com/oyerohabib/dropbox-web-saver/issues/new/choose) and choose **Bug report**, **Feature idea**, or **General feedback**.
-- **On uninstall:** the browser opens a [short feedback page](https://oyerohabib.com/web-files-to-cloud/uninstall/). Send feedback on that page delivers the selected reasons and an optional note.
+- **On uninstall:** the browser opens a [short feedback page](https://oyerohabib.com/web-files-to-cloud/uninstall/). Send feedback on that page delivers the selected reasons, an optional note, and an optional name and email if you want a reply.
 
 Issue form field ids in `.github/ISSUE_TEMPLATE/` must match the parameters built in `src/lib/project.ts` (covered by tests).
 
